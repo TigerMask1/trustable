@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A little something for Trustable</title>
+<meta name="claude:search" content="An animated New Year greeting where each memory has its own look: a lock screen, an unfolding gift, a medical case sheet, a phone call, chat bubbles, a snowy letter, a vinyl record, an ECG monitor, a rainy window and fireworks.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0}
+body{font:600 17px/1.55 Nunito,system-ui,sans-serif;color:#fff;background:#111;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;max-width:420px;margin:auto;padding:44px 20px 40px;animation:in .9s}
+h1{font:700 44px/1.1 Caveat,cursive;margin:8px 0}
+button,input{font:800 16px Nunito,system-ui,sans-serif;border:0;border-radius:40px;padding:12px 22px;margin:5px}
+button{background:#fff;color:#241640;cursor:pointer;box-shadow:0 8px 24px #0005}
+button:active{transform:scale(.93)}
+#back{position:fixed;left:8px;top:calc(6px + env(safe-area-inset-top,0px));background:#0004;color:#fff;padding:5px 13px;font-size:13px;z-index:2}
+.w{display:inline-block;animation:up .6s backwards}
+.clock{font:800 80px/1.2 Nunito,sans-serif}
+.note{background:#ffffff26;backdrop-filter:blur(12px);border-radius:18px;padding:14px;margin:30px 0;animation:up 1s .6s backwards}
+input{background:#ffffff30;color:#fff;width:190px;text-align:center}
+.stage{position:relative;height:290px;perspective:900px;display:grid;place-items:center}
+.rays{position:absolute;width:360px;height:360px;background:repeating-conic-gradient(#fde68a66 0 8deg,#0000 0 22deg);-webkit-mask:radial-gradient(#000 10%,#0000 68%);mask:radial-gradient(#000 10%,#0000 68%);opacity:0;transition:1s;animation:turn 14s linear infinite}
+.open .rays{opacity:1}
+.wob,.gbox,.body,.lid{transform-style:preserve-3d}
+.wob.shake{animation:shk .5s}
+.gbox{position:relative;width:150px;height:120px;margin-top:40px;cursor:pointer;animation:sway 3.5s ease-in-out infinite alternate}
+.body,.lid{position:absolute;inset:0}
+.lid{inset:-30px -7px auto;height:34px;transition:1.4s cubic-bezier(.3,-.4,.4,1)}
+.open .lid{transform:translate3d(140px,-650px,0) rotate(220deg)}
+.gbox i,.lid b{position:absolute;inset:0;transform:var(--t);background:linear-gradient(90deg,#0000 40%,#f59e0b 0,#fef3c7 50%,#f59e0b 60%,#0000 0),radial-gradient(#fff7 2px,#0000 3px) 0 0/21px 21px,linear-gradient(#f43f5e,#9f1239)}
+.lid b{inset:auto;top:-65px;left:0;width:164px;height:164px;transform:rotateX(90deg) translateZ(17px);background:linear-gradient(90deg,#0000 40%,#fcd34d 0 60%,#0000 0),linear-gradient(#0000 40%,#fcd34d 0 60%,#0000 0),#e11d48}
+.lid s{position:absolute;top:-40px;left:28px;width:54px;height:46px;border:10px solid #fbbf24;border-radius:50% 50% 4px 50%;box-shadow:inset 0 0 8px #b45309}
+.lid s+s{left:82px;border-radius:50% 50% 50% 4px}
+.lid em{position:absolute;top:-14px;left:70px;width:24px;height:22px;border-radius:9px;background:radial-gradient(circle at 35% 30%,#fef3c7,#d97706)}
+.gbox u{position:absolute;right:2px;top:36px;padding:4px 8px;border-radius:4px;background:#fffaf0;color:#3b1d1d;font:700 16px/1.1 Caveat,cursive;text-decoration:none;transform-origin:top left;animation:swing 1.6s ease-in-out infinite alternate}
+.pop{position:absolute;font-size:34px;pointer-events:none;animation:fly 1.6s ease-out forwards}
+*{-webkit-tap-highlight-color:transparent}
+body{-webkit-user-select:none;user-select:none}
+input{-webkit-user-select:text;user-select:text}
+.gbox,.clk,button{touch-action:manipulation}
+.gbox:focus{outline:0}.gbox:focus-visible{outline:2px dashed #fde68a}
+.clk{position:relative;width:190px;height:190px;margin:12px auto;border-radius:50%;border:6px solid #fde68a;box-shadow:0 0 40px #fde68a88;animation:warm 2s infinite alternate}
+.clk b{display:block;font:700 28px Caveat,cursive;color:#fde68a}
+.clk i{position:absolute;bottom:50%;left:calc(50% - 3px);width:6px;height:48px;border-radius:6px;background:#fff;transform-origin:50% 100%}
+.clk #mm{height:68px}
+.clk #ss{width:2px;left:calc(50% - 1px);height:76px;background:#f472b6}
+.k{display:inline-block;margin:8px 0;padding:5px 14px;border-radius:20px;background:#8b5cf655;font-size:15px}
+.k b{display:inline-block;font-weight:inherit}
+.hers{text-align:left;margin:6px 0}
+.hers i{display:block;height:32px;width:70%;margin:9px 0;border-radius:20px 20px 20px 4px;background:#ffffff40;filter:blur(3px);animation:pop .6s backwards}
+.hers i+i{width:52%;animation-delay:.9s}
+.hers i+i+i{width:63%;animation-delay:1.8s}
+.hers span{display:inline-block;padding:0 14px;border-radius:20px;background:#ffffff38;animation:fade .8s infinite alternate}
+.two{position:relative;height:130px}
+.two i{position:absolute;top:48px;left:calc(50% - 17px);width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,#fff 25%,#fde68a 50%,#f59e0b);box-shadow:0 0 44px 18px #fbbf2455;animation:flk 1.8s infinite alternate;transition:transform 2.5s,opacity 2.5s}
+.two i+i{opacity:0;transform:translate(170px,-60px)}
+.two.met i{transform:translateX(-34px)}
+.two.met i+i{opacity:1;transform:translateX(34px)}
+@keyframes flk{to{filter:brightness(1.35);box-shadow:0 0 60px 24px #fbbf2466}}
+.clk~#t .k{animation-duration:4s}
+.type b{animation:ty .1s calc(var(--i)*.09s) backwards}
+.wave b{animation:wv 1.1s calc(var(--i)*.06s) infinite}
+.jelly{animation:jl 1.6s infinite}.swg{transform-origin:top;animation:sg 1.2s ease-in-out infinite alternate}.boom{animation:bm 2s infinite}.nam{animation:nm 2.2s ease-in-out infinite}.peek{animation:pk 2.4s ease-in-out infinite}.roll{animation:rl 3s infinite}.zoom{animation:zm .6s}.flip{animation:fl 1.4s infinite}.puff{animation:pf 2s ease-in-out infinite}.buzz{display:inline-block;animation:bz 1.4s linear infinite}.slide{animation:sl 1s cubic-bezier(.2,1.5,.4,1) backwards}.vanish{animation:vn 3s infinite}.beat{animation:bt 1s infinite}.glow{background:linear-gradient(90deg,#f43f5e,#f59e0b,#10b981,#3b82f6,#f43f5e) 0/200%;animation:shine 2s linear infinite}.nono{animation:shk .6s}.boing{animation:boing .8s backwards}
+@keyframes ty{from{opacity:0}}
+@keyframes wv{30%{transform:translateY(-7px)}60%{transform:none}}
+@keyframes jl{30%{transform:scale(1.2,.8)}45%{transform:scale(.85,1.15)}60%{transform:scale(1.08,.94)}75%{transform:none}}
+@keyframes sg{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes bm{65%,75%{transform:rotate(-5deg)}70%,80%{transform:rotate(5deg)}90%{transform:scale(1.3)}}
+@keyframes nm{40%,60%{transform:perspective(160px) rotateX(50deg) translateY(6px)}}
+@keyframes pk{0%,100%{transform:translateX(-16px) rotate(-5deg)}50%{transform:translateX(16px) rotate(5deg)}}
+@keyframes rl{0%{transform:translateX(-90px) rotate(-360deg);opacity:0}25%,85%{transform:none;opacity:1}100%{transform:translateX(90px) rotate(360deg);opacity:0}}
+@keyframes zm{from{transform:scale(3);opacity:0}}
+@keyframes fl{50%,100%{transform:rotateX(360deg)}}
+@keyframes pf{50%{transform:scale(1.35)}}
+@keyframes bz{4%,12%,20%,28%,36%{transform:translateX(-3px) rotate(-2deg)}8%,16%,24%,32%{transform:translateX(3px) rotate(2deg)}40%{transform:none}}
+@keyframes sl{from{transform:translateX(-120vw) skewX(30deg)}}
+@keyframes vn{75%{transform:none}85%{transform:scale(0) rotate(180deg)}}
+@keyframes bt{10%{transform:scale(1.2)}20%{transform:none}30%{transform:scale(1.15)}45%{transform:none}}
+.sc:last-child:before{content:"";position:absolute;left:8px;right:8px;top:0;height:40px;border-radius:60px 60px 40% 40%;background:#2b160d}
+.sc:last-child:after{content:"";position:absolute;left:24px;top:32px;width:12px;height:28px;border-radius:9px;background:#2b160d;box-shadow:24px -7px #2b160d,48px 2px #2b160d}
+.sc u{position:absolute;width:10px;height:4px;border-radius:3px;z-index:2;transform:rotate(var(--r))}
+.sc.eat{animation:eat .5s forwards!important}
+@keyframes eat{to{transform:translateY(-50px) scale(0)}}
+@keyframes sway{from{transform:rotateX(-20deg) rotateY(-32deg)}to{transform:rotateX(-20deg) rotateY(32deg)}}
+@keyframes shk{20%{transform:rotate(-12deg)}40%{transform:rotate(11deg) scale(1.1)}60%{transform:rotate(-8deg)}80%{transform:rotate(6deg)}}
+@keyframes swing{from{transform:translateZ(77px) rotate(-8deg)}to{transform:translateZ(77px) rotate(10deg)}}
+@keyframes fly{from{opacity:0;transform:scale(.2)}to{transform:translate(var(--x),var(--y)) scale(1.2)}}
+@keyframes wig{85%{transform:rotate(-3deg) scale(1.07)}92%{transform:rotate(3deg)}}
+.paper{background:repeating-linear-gradient(#fffdf6 0 29px,#bcd3ee 0 30px);color:#1e2a5a;border-radius:8px;padding:0 16px 20px;text-align:left;font:700 21px/30px Caveat,cursive;box-shadow:0 20px 50px #0008;transform:rotate(-1.5deg)}
+.paper p{margin:0}
+.stamp{display:inline-block;margin-top:12px;border:4px double #d11d48;color:#d11d48;border-radius:10px;padding:0 12px;transform:rotate(-9deg);animation:stamp .5s 1.8s backwards}
+.av{width:120px;height:120px;border-radius:50%;margin:40px auto 24px;display:grid;place-items:center;font-size:54px;background:linear-gradient(135deg,#60a5fa,#a78bfa);animation:ring 1.4s infinite}
+.green{background:#22c55e;color:#fff}
+.b{width:fit-content;max-width:85%;margin:12px 0 12px auto;padding:11px 16px;border-radius:20px 20px 4px 20px;background:linear-gradient(135deg,#8b5cf6,#ec4899);text-align:left;animation:pop .5s backwards}
+.dawn{position:fixed;inset:0;z-index:-1;background:linear-gradient(#312e81,#c2410c);animation:fade 5s}
+.orb{font-size:90px;animation:arc 5s both}
+.env{position:relative;width:270px;height:170px;margin:250px auto 30px;background:#991b1b;border-radius:10px}
+.env:after{content:"";position:absolute;inset:0;background:#dc2626;clip-path:polygon(0 30%,50% 75%,100% 30%,100% 100%,0 100%)}
+.letter{position:absolute;left:12px;right:12px;bottom:8px;background:#fffaf0;color:#3b1d1d;padding:14px;border-radius:8px;font:700 24px/1.3 Caveat,cursive;animation:rise 1.8s .8s forwards}
+.disc{width:220px;height:220px;border-radius:50%;margin:10px auto 24px;display:grid;place-items:center;font-size:44px;background:radial-gradient(circle,#fbbf24 0 20%,#0000 21%),conic-gradient(#0000,#fff4,#0000 25% 50%,#fff4,#0000 75%),repeating-radial-gradient(#111 0 3px,#2a2a2a 0 5px);animation:turn 3s linear infinite;box-shadow:0 0 60px #c084fc88}
+.eq{height:50px}.eq i{display:inline-block;width:8px;height:46px;margin:0 3px;border-radius:4px;background:linear-gradient(#f472b6,#60a5fa);animation:eq .6s ease-in-out infinite alternate}
+.cone{position:relative;height:260px}
+.cone:after{content:"";position:absolute;bottom:0;left:calc(50% - 48px);width:96px;height:125px;clip-path:polygon(0 0,100% 0,50% 100%);background:repeating-linear-gradient(45deg,#c8873a 0 10px,#e0a458 0 20px)}
+.sc{position:absolute;left:calc(50% - 54px);width:108px;height:80px;border-radius:50% 50% 40% 40%;z-index:1;background:radial-gradient(circle at 30% 25%,#fffa,#0000 35%),var(--c);animation:boing .8s backwards}
+.mon{border:8px solid #334155;border-radius:18px;margin:20px 0;background:linear-gradient(#22c55e22 1px,#0000 0) 0 0/20px 20px,linear-gradient(90deg,#22c55e22 1px,#021b12 0) 0 0/20px 20px}
+polyline{fill:none;stroke:#4ade80;stroke-width:2.5;filter:drop-shadow(0 0 6px #4ade80);stroke-dasharray:950;animation:draw 3s linear infinite}
+.win{width:200px;height:220px;margin:0 auto 18px;border:10px solid #3b2416;border-radius:100px 100px 8px 8px;background:linear-gradient(90deg,#0000 47%,#3b2416 0 53%,#0000 0),linear-gradient(#0000 55%,#3b2416 0 60%,#0000 0),radial-gradient(circle at 50% 70%,#ffe08a,#f59e0b 45%,#7c2d12);animation:warm 3s infinite alternate}
+.yr{font:800 100px/1.2 Nunito,sans-serif;background:linear-gradient(90deg,#fde68a,#f472b6,#60a5fa,#fde68a) 0/200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite}
+@keyframes in{from{opacity:0;transform:scale(1.15);filter:blur(12px)}}
+@keyframes up{from{opacity:0;transform:translateY(14px);filter:blur(5px)}}
+@keyframes spin{to{transform:rotateX(-360deg) rotateY(360deg)}}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}}
+@keyframes stamp{from{opacity:0;transform:scale(4) rotate(25deg)}}
+@keyframes ring{from{box-shadow:0 0 0 0 #fff8}to{box-shadow:0 0 0 45px #fff0}}
+@keyframes pop{from{opacity:0;transform:scale(.2) translateY(30px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes arc{from{transform:translate(-130px,70px)}50%{transform:none}to{transform:translate(130px,70px)}}
+@keyframes rise{to{transform:translateY(-175px)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes eq{to{height:6px}}
+@keyframes boing{0%{transform:translateY(-500px)}70%{transform:translateY(8px) scale(1.2,.8)}}
+@keyframes draw{from{stroke-dashoffset:950}to{stroke-dashoffset:0}}
+@keyframes warm{to{box-shadow:0 0 90px #fbbf24aa}}
+@keyframes shine{to{background-position:200%}}
+</style>
+</head>
+<body>
+<canvas></canvas>
+<main></main>
+<button id="back">Back</button>
+<script>
+const $=q=>document.querySelector(q),m=$('main'),R=Math.random,c=$('canvas'),x=c.getContext('2d');
+let n=0,timer,fx='',P=[],frame=0;
+const add=h=>m.insertAdjacentHTML('beforeend',h);
+const say=(t,d=0,v=.06)=>'<p>'+t.split(' ').map((w,k)=>`<span class="w" style="animation-delay:${d+k*v}s">${w}</span>`).join(' ')+'</p>';
+const kn=(t,a)=>{if(a=='type'||a=='wave'){let i=0;t=t.split(' ').map(w=>`<span style="white-space:nowrap">${[...w].map(c=>`<b style="--i:${i++}">${c}</b>`).join('')}</span>`).join(' ')}return `<div><span class="k ${a}">${t}</span></div>`};
+function steps(box,lines,label,done){let i=0,busy=0;add(`<div><button id="s">${label}</button></div>`);const b=$('#s');
+b.onclick=()=>{if(busy||i>=lines.length)return;const l=lines[i++];const [a,q,z]=l.split('~');box.insertAdjacentHTML('beforeend',(a?say(a,0,.2):'')+(q?kn(q,z):''));busy=1;setTimeout(()=>busy=0,1000);
+if(i==lines.length){b.remove();if(done)done();next()}else b.scrollIntoView({block:'nearest',behavior:'smooth'})};b.onclick()}
+const go=()=>{n++;show()};
+const next=(label='Next')=>{add(`<div><button class="n">${label}</button></div>`);$('.n').onclick=go};
+
+const S=[
+['linear-gradient(160deg,#1e1b4b,#7e22ce)','','',()=>{add(`<div class="clock">${new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</div><div class="note">🏠 Safehouse sent you something. It only opens for one person.<br>${kn('Yaaru neenu? 🤨 Nickname helu, amele bidtini.','peek')}</div><input id="k" placeholder="Your nickname" aria-label="Your nickname"><button id="o">Unlock</button><p id="h"></p>`);
+const open=()=>{if($('#k').value.trim().toLowerCase()!='trustable'){$('#h').innerHTML=kn('Ayyo, thappu 😂 It’s the name Safehouse gave you.','nono');return}go()};$('#o').onclick=open;$('#k').onkeydown=e=>{if(e.key=='Enter')open()}}],
+
+['radial-gradient(circle,#9f1239,#2a0a18)','','',()=>{const f=d=>[0,90,180,270].map(a=>`<i style="--t:rotateY(${a}deg) translateZ(${d}px);filter:brightness(${a%180?.7:1})"></i>`).join('');
+add('<h1>Hey, Trustable</h1>'+kn('Bomb alla, bhaya beda 😂','boom')+`<div class="stage"><div class="rays"></div><div class="wob"><div class="gbox" role="button" tabindex="0" aria-label="Open the gift"><div class="body">${f(75)}</div><div class="lid">${f(82)}<b></b><s></s><s></s><em></em></div><u>To: Trustable<br>From: Safehouse</u></div></div></div><div id="t"><p>Tap the box 3 times.</p></div>`);
+let t=0;const g=$('.gbox'),w=$('.wob');g.onclick=()=>{if(t>2)return;w.classList.remove('shake');w.offsetWidth;w.classList.add('shake');
+if(++t<3){$('#t').innerHTML=kn(t==1?'Innu swalpa jor 😆':'Last ondsala! 🤭',t==1?'zoom':'flip');return}
+$('.stage').classList.add('open');fx='fire';burst(c.width/2,260);[...'🎈✨🍫🎉🎀⭐🍫🎈'].forEach((e,i)=>$('.stage').insertAdjacentHTML('beforeend',`<span class="pop" style="--x:${Math.cos(i*.785)*150}px;--y:${Math.sin(i*.785)*110-40}px">${e}</span>`));
+$('#t').innerHTML=say('Your Safehouse made you a little something for the new year.');next()};g.onkeydown=e=>{if(e.key=='Enter')g.onclick()}}],
+
+['linear-gradient(#2c4a52,#13262b)','','',()=>{add('<h1>Case sheet</h1>'+kn('Nidhana odu, idu exam alla 😄','type')+'<div class="paper"><p>Patient: Trustable</p></div>');const p=$('.paper');
+steps(p,['✓ Smart, and puts real hard work into studies.','✓ Good at sports too, which feels a little unfair.','✓ An all-rounder who does so many things well.','✓ A pure soul. I don’t think any soul on earth could hate you.','✓ Genuine, and stronger than you give yourself credit for.','✓ And yes, pretty.~Jaasti jamba beda 😌~puff','Prognosis: excellent. I’d love to see you succeed in life.','Rx: believe in yourself. Don’t stress, you’ll write your exams well.'],'Write next ✍️',()=>p.insertAdjacentHTML('beforeend','<div class="stamp">Verified by Safehouse</div>'))}],
+
+['linear-gradient(#0f172a,#1e3a5f)','','',()=>{add('<div class="av">📞</div><h1>Adarsh anna</h1><div id="t"><p>Incoming call…</p><button id="o" class="green">Answer</button></div>');
+$('#o').onclick=()=>{$('#t').innerHTML=say('Adarsh anna called me, and somewhere in that call we ended up talking about you.')+say('Maybe it was meant to be. I don’t know.',1.4)+kn('Adarsh anna-ge ondu thanks 🙏','nam');next()}}],
+
+['linear-gradient(#1a1033,#3b0764)','','',()=>{add('<h1>One random Saturday</h1>'+['I messaged you in the morning 👋','I honestly thought you wouldn’t know me.','Then we talked like crazy, the whole day.','I still don’t know how I got so attached.','<span class="buzz">Nan phone-ge aa dina rest-e illa 😂</span>'].map((t,k)=>`<div class="b" style="animation-delay:${k*1.3}s">${t}</div>`).join(''));next()}],
+
+['linear-gradient(#c2410c,#4c1d95 45%,#0f172a)','','',()=>{add('<h1>That evening</h1><div class="hers"><i></i><i></i><i></i><span>•••</span></div><div id="t"></div>');
+steps($('#t'),['Then one evening, out of nowhere, you trusted me.','You told me what had been weighing on you. I still don’t know how you came to trust me that much, but I’m really glad you did.','My hands were shaking. I was so worried, and my head went completely blank.','So I thought a lot, even googled, and told you stories of my own, just hoping you’d feel a little lighter.','I thought of getting you an ice cream too, and never did.','What you told me that evening stays safe with me.'],'And then…')}],
+
+['linear-gradient(#030712,#1e1b4b)','','',()=>{add('<div class="two"><i></i><i></i></div><div id="t"></div>');
+steps($('#t'),['Here’s why it mattered so much to me.','I know how it feels when no one is there, when the day ends and you have nobody to tell how you felt.','I can’t expect anyone to be that person for me.','But I can definitely be that person for someone else, at least.','So that evening, I quietly decided to try and be that for you.'],'Tap gently',()=>$('.two').classList.add('met'))}],
+
+['#0b1030','','',()=>{add('<div class="dawn"></div><div class="orb">🌙</div><h1 id="c">0:00:00</h1>'+say('Then came those 3 and 4 hour calls. Those were some of the happiest days I’ve had.')+kn('4 gante! En maathadidvo devrige gottu 😂','swg'));
+let s=0;const two=v=>String(v|0).padStart(2,'0');timer=setInterval(()=>{s=Math.min(14400,s+90);$('#c').textContent=`${s/3600|0}:${two(s/60%60)}:${two(s%60)}`},30);next()}],
+
+['linear-gradient(#0c4a6e,#082f49)','','snow',()=>{add('<div class="env"><div class="letter">You asked what I wished for from Santa. Nobody really asks me that, but you did, and it moved me a lot.</div></div>');next()}],
+
+['radial-gradient(circle at 50% 30%,#581c87,#0f0520)','','',()=>{add('<div class="disc">🎤</div><div class="eq">'+Array.from({length:15},()=>`<i style="animation-delay:-${R()}s"></i>`).join('')+'</div>'+say('Then I asked you to sing, and you did. It was superb, and it hit me so beautifully.')+kn('Innondsala haadu, please 😌','wave'));next()}],
+
+['linear-gradient(#fbcfe8,#bae6fd)','#4a1d4a','',()=>{add('<h1>One ice cream, a bit late</h1><p>The one from that evening. Better late than never.</p>'+kn('Chocolate antha nange gottu 😎','slide')+'<div class="cone">'+['#5b3425','#6f4030','#80503a'].map((a,i)=>`<div class="sc" style="--c:${a};bottom:${108+i*46}px;animation-delay:${.4+i*.6}s"></div>`).join('')+'</div><div id="t"><button id="o">Take a bite 😋</button></div>');
+const s=[...m.querySelectorAll('.sc')];for(let i=0;i<18;i++)s[2].insertAdjacentHTML('beforeend',`<u style="left:${15+R()*68}%;top:${8+R()*42}%;--r:${R()*180}deg;background:hsl(${R()*360},90%,70%)"></u>`);
+$('#o').onclick=()=>{s.pop().classList.add('eat');if(!s.length){$('#t').innerHTML=kn('Khali aaytu 😂 Nijvaadu naanu kodstini','vanish');next()}}}],
+
+['#04130d','','',()=>{const beat=[[0,70],[20,70],[28,60],[36,70],[46,70],[50,82],[56,12],[62,100],[68,70],[80,70],[90,54],[100,70]];
+add('<h1>Highs and lows</h1><div class="mon"><svg viewBox="0 0 300 120" width="100%"><polyline points="'+[0,100,200].map(o=>beat.map(([a,b])=>`${a+o},${b}`).join(' ')).join(' ')+'"/></svg></div>'+say('Life goes up and down, just like an ECG. I want to stay through every high and every low of yours.')+kn('MBBS alva, ondu ECG irli antha 😅','beat'));next()}],
+
+['linear-gradient(#0f172a,#312e81)','','rain',()=>{add('<div class="win"></div><div id="t"></div>');
+steps($('#t'),['I never expected I would get this close to someone.','Trust me, you trusted me once, and that’s enough. I will never leave your side.','As long as I’m here, you are never alone, unless you choose to be 🙃','I don’t know if you have more Safehouses in your life, but for me, you are the only Trustable 🙃','~over aytala 🤣~roll','But at the end of the day, I just want you to be happy, no matter who gives you that happiness 😄','And there’s still one gift I owe you. It’s coming soon.'],'Tap for more')}],
+
+['#07051a','','fire',()=>{add('<div class="yr">2027</div><h1>Happy New Year, Trustable</h1>'+say('Out of everyone I met this year, you’re the best person I came across. You don’t owe me anything for this. Here’s to new beginnings and many more memories.')+kn('Hosa varsha, ade Safehouse 😄','glow'));next('One last thing')}],
+
+['linear-gradient(160deg,#b45309,#9d174d)','','',()=>{add('<h1 class="boing" style="font-size:62px;margin-top:20vh">over ayta? 😅</h1><button>Loved it 😆</button><button>bekagirlilla 😶</button><p id="h" aria-live="polite"></p>');
+const b=m.querySelectorAll('button');b[0].onclick=()=>{fx='fire';$('#h').textContent='Yesss 😆 There’s more where this came from. Screenshot this and send it to your Safehouse.'};b[1].onclick=()=>{fx='';P=[];$('#h').textContent='Sari sari, next time swalpa kammi 😅 Happy New Year anyway.'}}]];
+
+function show(){const [bg,col,f,run]=S[n];clearInterval(timer);P=[];fx=f;document.body.style.background=bg;document.body.style.color=col||'#fff';
+m.innerHTML='';m.style.animation='none';m.offsetWidth;m.style.animation='';$('#back').hidden=n<2;scrollTo(0,0);run()}
+$('#back').onclick=()=>{n--;show()};
+
+function burst(px,py){const h=R()*360;for(let i=0;i<90;i++){const a=R()*6.28,v=R()*6;P.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,h:h+R()*40})}}
+function draw(){requestAnimationFrame(draw);x.clearRect(0,0,c.width,c.height);frame++;
+if(fx=='fire'&&frame%30==0)burst(R()*c.width,R()*c.height*.5);
+if(fx=='snow'&&frame%4==0)P.push({k:1,x:R()*c.width,y:-5,vx:R()-.5,vy:1+R(),l:1});
+if(fx=='rain')for(let i=0;i<3;i++)P.push({k:2,x:R()*c.width,y:-20,vx:-1,vy:11,l:1});
+P=P.filter(p=>p.l>0&&p.y<c.height+20);
+for(const p of P){p.x+=p.vx;p.y+=p.vy;x.globalAlpha=Math.max(p.l,0);
+if(p.k==1){x.fillStyle='#fff';x.beginPath();x.arc(p.x,p.y,2.5,0,7);x.fill()}
+else if(p.k==2){x.fillStyle='#bfdbfe66';x.fillRect(p.x,p.y,1.5,15)}
+else{p.vy+=.06;p.l-=.013;x.fillStyle=`hsl(${p.h},100%,70%)`;x.fillRect(p.x,p.y,4,4)}}}
+const T=new Date(2027,0,1).getTime();
+function wait(){document.body.style.background='radial-gradient(circle at 50% 30%,#312e81,#05051a)';$('#back').hidden=true;fx='snow';
+add('<h1>Not yet, Trustable</h1><div class="clk"><b>12</b><i id="hh"></i><i id="mm"></i><i id="ss"></i></div><h1 id="cd"></h1><p>Your gift opens at 12:00 AM 🎆</p><div id="t"></div><p>Urgent idya? 😏</p><input id="pw" placeholder="Password haaku" aria-label="Password" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="try">Try maadu</button><div id="pm" aria-live="polite"></div>');
+const L=[['En atra Kannamma thamdu 🤣','jelly'],['Gadiyara nodta idre time bega hogalla 😂','swg'],['Nidde maadbeda, 12 gante tanaka iru 😤','boom'],['Swalpa wait maadi, Doctor madam 🙏','nam'],['Spoiler kelbeda, kodalla 🤐','peek'],['Chocolate tinta wait maadu 🍫','roll']];
+let last=-1,taps=0;const start=Date.now();const tick=()=>{const d=new Date(),left=T-d;
+if(left<=0){clearInterval(timer);m.innerHTML='<h1 class="boing" style="margin-top:30vh">Happy New Year! 🎆</h1>';fx='fire';timer=setTimeout(show,4000);return}
+$('#cd').textContent=[left/36e5,left/6e4%60,left/1e3%60].map(v=>String(v|0).padStart(2,'0')).join(':');
+[['#hh',(d.getHours()%12+d.getMinutes()/60)*30],['#mm',d.getMinutes()*6],['#ss',d.getSeconds()*6]].forEach(([q,a])=>$(q).style.transform=`rotate(${a}deg)`);
+const i=((d-start)/120000|0)%L.length;if(i!==last){last=i;$('#t').innerHTML=kn(...L[i])}};
+tick();timer=setInterval(tick,1000);
+const J=[['Yest urgent ninge 😂','jelly'],['Ayyo thappu! Kai katkond kootko 🤭','nono'],['Yaavaga hacker aade neenu? 😎','slide'],['Innu 12 aagilla, swalpa taalme irli 😌','swg'],['Ishtu effort exam-ge haakidre rank pakka 😂','puff'],['Nange gottittu, neenu try maadtiya anta 😏','peek'],['Cheating maadbeda, Doctor madam 🩺','beat'],['Chocolate kotru open aagalla 🍫','flip'],['MBBS brain illi kelsa maadalla 🧠','boom'],['Thale tinbeda, sumne wait maadu 😤','buzz'],['Innondu try? Nange full timepass 🤣','roll'],['Iru, police-ge heltini 🚨','glow']];
+let w=0;const tryIt=()=>{if($('#pw').value.toLowerCase().replace(/ /g,'')=='trust&safe'){show();return}$('#pm').innerHTML=kn(...J[w++%J.length]);$('#pw').value=''};
+$('#try').onclick=tryIt;$('#pw').onkeydown=e=>{if(e.key=='Enter')tryIt()}}
+const size=()=>{c.width=innerWidth;c.height=innerHeight};onresize=size;size();draw();Date.now()<T?wait():show();
+</script>
+</body>
+</html>
